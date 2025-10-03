@@ -1,0 +1,25 @@
+{
+  "name": "attendance-anomaly-detector",
+  "version": "1.0.0",
+  "description": "Student attendance anomaly detector using Firebase Firestore with DSA integration",
+  "main": "src/run-demo.js",
+  "type": "module",
+  "scripts": {
+    "demo": "node src/run-demo.js",
+    "dev": "NODE_ENV=development node src/run-demo.js"
+  },
+  "keywords": [
+    "firebase",
+    "firestore",
+    "attendance",
+    "anomaly",
+    "dsa"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "firebase-admin": "^13.0.2"
+  }
+}
+
