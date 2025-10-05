@@ -3,45 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Attendance Admin</title>
+  <title>Attendance Dashboard</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header>
-    <h1>Attendance Admin</h1>
+    <h1>Attendance dashboard</h1>
     <nav>
-      <a href="./student.html" style="border: 1px solid white;color: pink; padding: 10px;">Student Dashboard</a>
+      <a href="./student.html" style="border: 1px solid white;color: pink; padding: 10px;">Student view</a>
     </nav>
   </header>
 
   <main>
     <section class="card" id="auth-card">
-      <h2>Admin Sign In</h2>
+      <h2>Teacher sign in</h2>
       <div class="row">
         <label>Email</label>
         <input type="email" id="email" placeholder="teacher@school.com" />
       </div>
       <div class="row">
         <label>Password</label>
-        <input type="password" id="password" placeholder="••••••••" />
+        <input type="password" id="password" placeholder="Your password" />
       </div>
       <div class="row">
-        <button id="signInBtn">Sign In</button>
-        <button id="signOutBtn" style="display:none;">Sign Out</button>
+        <button id="signInBtn">Sign in</button>
+        <button id="signOutBtn" style="display:none;">Sign out</button>
         <span id="authStatus" style="margin-left:8px;color:#9ca3af;"></span>
       </div>
     </section>
 
     <section class="card">
-      <h2>Mark Attendance</h2>
+      <h2>Quick Attendance</h2>
       <form id="attendance-form" style="display:none;">
         <div class="row">
           <label>Student ID</label>
-          <input type="text" id="studentId" placeholder="018" required />
+          <input type="text" id="studentId" placeholder="e.g. 018" required />
         </div>
         <div class="row">
           <label>Name</label>
-          <input type="text" id="name" placeholder="Virat" required />
+          <input type="text" id="name" placeholder="Student name" required />
         </div>
         <div class="row">
           <label>Date</label>
@@ -54,12 +54,12 @@
             <option value="Absent">Absent</option>
           </select>
         </div>
-        <button type="submit">Save</button>
+        <button type="submit">Save entry</button>
       </form>
     </section>
 
     <section class="card">
-      <h2>Recent Attendance</h2>
+      <h2>Recent entries</h2>
       <table id="attendance-table">
         <thead>
           <tr>
@@ -72,8 +72,20 @@
         <tbody></tbody>
       </table>
     </section>
+
+    
+
+    <section class="card">
+      <h2>Attendance Graph</h2>
+      <div class="chart-container">
+        <canvas id="attendance-trend-chart"></canvas>
+      </div>
+    </section>
+
+    
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script type="module" src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js"></script>
   <script type="module" src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js"></script>
   <script type="module" src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js"></script>

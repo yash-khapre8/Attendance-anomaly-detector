@@ -1,4 +1,4 @@
-// Copy this file to firebaseConfig.js and fill your Firebase web config
+
 export const firebaseConfig = {
     apiKey: "AIzaSyD7VLSLAOp66t9b8_p3LL-785oW7QZr6oQ",
     authDomain: "atten-pro-exam.firebaseapp.com",

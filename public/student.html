@@ -16,6 +16,36 @@
 
   <main>
     <section class="card">
+      <h2> Attendance </h2>
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <span class="stat-number" id="total-students">0</span>
+          <span class="stat-label">Total students</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="defaulters-count">0</span>
+          <span class="stat-label">Below 75%</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="good-attendance">0</span>
+          <span class="stat-label">At or above 75%</span>
+        </div>
+      </div>
+      <table id="defaulters-table">
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Total Classes</th>
+            <th>Present Count</th>
+            <th>Attendance %</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <section class="card">
       <h2>View Attendance & Anomalies</h2>
       <div class="row">
         <label>Student ID</label>

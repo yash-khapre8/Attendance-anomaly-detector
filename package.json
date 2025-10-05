@@ -6,7 +6,9 @@
   "type": "module",
   "scripts": {
     "demo": "node src/run-demo.js",
-    "dev": "NODE_ENV=development node src/run-demo.js"
+    "dev": "NODE_ENV=development node src/run-demo.js",
+    "start": "node server.js",
+    "serve": "node server.js"
   },
   "keywords": [
     "firebase",

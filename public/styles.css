@@ -1,18 +1,367 @@
-:root { --bg:#0f172a; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --accent:#22c55e; --danger:#ef4444; }
-*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu; background:var(--bg); color:var(--text)}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #1f2937}
-header a{color:var(--muted);text-decoration:none;margin-left:12px}
-main{max-width:900px;margin:24px auto;padding:0 16px;display:grid;gap:16px}
-.card{background:var(--card);border:1px solid #1f2937;border-radius:12px;padding:16px}
-.row{display:flex;gap:12px;align-items:center;margin:8px 0}
-label{width:120px;color:var(--muted)} input,select{flex:1;padding:10px;border-radius:8px;border:1px solid #374151;background:#0b1220;color:var(--text)}
-button{background:var(--accent);color:#052e16;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
-table{width:100%;border-collapse:collapse}
-th,td{border-bottom:1px solid #1f2937;padding:10px;text-align:left}
-.metrics{display:flex;gap:16px;margin-top:12px}
-.metric{background:#0b1220;border:1px solid #1f2937;border-radius:10px;padding:12px;display:flex;flex-direction:column;align-items:flex-start}
-.metric span{font-size:20px;font-weight:700}
-.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.badge{background:#0b1220;border:1px solid #334155;border-radius:999px;padding:6px 10px;color:var(--muted)}
-.badge.danger{border-color:#7f1d1d;color:#fecaca}
+:root {
+  --bg: #0b1220;
+  --card: #101826;
+  --text: #e6e8ec;
+  --muted: #a3a8b3;
+  --accent: #3ddc84; /* softer green */
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --success: #16c784;
+  --info: #4f7cff;
+  --border: #1b2535;
+  --hover: #142033;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu;
+  background: var(--bg);
+  color: var(--text);
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+header a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 12px;
+}
+main {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+}
 
+.card:hover {
+  border-color: #253246;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
+
+.card h2 {
+  margin: 0 0 16px 0;
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 8px 0;
+}
+label {
+  width: 120px;
+  color: var(--muted);
+}
+input,
+select {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #2a3649;
+  background: #0d1524;
+  color: var(--text);
+}
+button {
+  background: var(--accent);
+  color: #0a0f16;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+}
+.metrics {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+}
+.metric {
+  background: #0b1220;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.metric span {
+  font-size: 20px;
+  font-weight: 700;
+}
+.badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.badge {
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: var(--muted);
+}
+.badge.danger {
+  border-color: #7f1d1d;
+  color: #fecaca;
+}
+
+/* Dashboard Stats */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--hover);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.stat-number {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Table Enhancements */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+th {
+  background: #0f1a2b;
+  color: var(--text);
+  font-weight: 600;
+  text-transform: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.2px;
+}
+
+td {
+  color: var(--text);
+}
+
+tr:hover {
+  background: var(--hover);
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.status-badge.good {
+  background: rgba(61, 220, 132, 0.12);
+  color: var(--success);
+  border: 1px solid rgba(61,220,132,0.35);
+}
+
+.status-badge.warning {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--warning);
+  border: 1px solid rgba(245,158,11,0.35);
+}
+
+.status-badge.danger {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--danger);
+  border: 1px solid rgba(239,68,68,0.35);
+}
+
+/* Row highlighting for defaulters */
+.defaulter-row {
+  background: rgba(239, 68, 68, 0.05) !important;
+  border-left: 4px solid var(--danger);
+}
+
+.defaulter-row:hover {
+  background: rgba(239, 68, 68, 0.1) !important;
+}
+
+/* Chart Container */
+.chart-container {
+  position: relative;
+  height: 360px;
+  margin-top: 12px;
+  background: #0f1a2b;
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+}
+
+/* Notification UI removed */
+
+/* Remove spinner + heavy animations for a calmer feel */
+.loading { display: none; }
+
+/* Remove pulse animations */
+.stat-card { animation: none; }
+
+/* Fade In Animation */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Button hover refined */
+button {
+  transition: background 0.2s ease, transform 0.05s ease;
+}
+button:hover { transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+
+/* Enhanced Table Styles */
+table {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+
+/* Enhanced Defaulter Row */
+.defaulter-row {
+  position: relative;
+  animation: alertPulse 2s infinite;
+}
+
+@keyframes alertPulse {
+  0%, 100% { border-left-color: var(--danger); }
+  50% { border-left-color: #fca5a5; }
+}
+
+/* Remove gradient header effects for a more neutral feel */
+header { backdrop-filter: none; box-shadow: none; }
+header h1 { color: var(--text); -webkit-text-fill-color: inherit; background: none; }
+
+/* Calmer card hover already adjusted above */
+
+/* Enhanced Input Fields */
+input, select { transition: border-color 0.2s ease, box-shadow 0.2s ease; background: #0d1524; }
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Notification scrollbar removed */
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  main {
+    padding: 0 12px;
+    gap: 16px;
+  }
+  
+  .card {
+    padding: 16px;
+  }
+  
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Notification UI removed */
+  
+  .chart-container {
+    height: 300px;
+    padding: 16px;
+  }
+  
+  table {
+    font-size: 0.9rem;
+  }
+  
+  th, td {
+    padding: 8px;
+  }
+  
+  .stat-card {
+    animation: none; /* Disable pulse animation on mobile */
+  }
+}
+
+@media (max-width: 480px) {
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  label {
+    width: auto;
+    margin-bottom: 4px;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+  }
+  
+  .card h2 {
+    font-size: 1.25rem;
+  }
+  
+  /* Notification buttons removed */
+}
